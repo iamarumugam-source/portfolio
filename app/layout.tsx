@@ -1,15 +1,27 @@
-import { GoogleSans, Geist_Mono, Inter } from "next/font/google"
+import { Google_Sans, Google_Sans_Code } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const googleSans = Google_Sans({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-google-sans",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 })
+
+const fontMono = Google_Sans_Code({
+  subsets: ["latin"],
+  variable: "--font-google-sans-code",
+  weight: ["400", "500"],
+  display: "swap",
+})
+
+export const metadata = {
+  title: "Arumugam Marimuthu",
+  description: "Senior Developer Support Engineer Portfolio",
+}
 
 export default function RootLayout({
   children,
@@ -20,7 +32,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        "font-google-sans",
+        googleSans.variable
+      )}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
